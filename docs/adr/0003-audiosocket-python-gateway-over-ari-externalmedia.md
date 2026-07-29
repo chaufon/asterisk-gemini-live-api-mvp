@@ -1,0 +1,3 @@
+# AudioSocket + Python Gemini Media Gateway instead of ARI ExternalMedia
+
+The special extension's call audio reaches Gemini via Asterisk's `AudioSocket()` dialplan application — a plain TCP connection streaming 8kHz 16-bit PCM in 20ms frames — rather than ARI's ExternalMedia (RTP-based, requiring us to handle jitter, sequencing, and payload types ourselves). The Gemini Media Gateway is a separate Python (`asyncio`) container: it terminates the AudioSocket connection, resamples 8kHz⇄16kHz on the way in and 24kHz⇄8kHz on the way out, and authenticates to the Gemini Live API with a Developer API key (ai.google.dev) rather than Vertex AI, avoiding GCP service-account/IAM setup that isn't needed for an MVP.

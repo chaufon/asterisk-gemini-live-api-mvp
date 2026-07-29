@@ -1,0 +1,7 @@
+.claude/settings.local.json
+.idea/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

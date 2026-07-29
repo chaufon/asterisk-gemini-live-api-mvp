@@ -1,0 +1,25 @@
+services:
+  gemini-media-gateway:
+    build: ./gemini-media-gateway
+    ports:
+      - "127.0.0.1:8090:8090"
+    env_file:
+      - .env
+    environment:
+      GATEWAY_HOST: "0.0.0.0"
+      GATEWAY_PORT: "8090"
+
+  asterisk:
+    build: ./asterisk
+    network_mode: host
+    depends_on:
+      - gemini-media-gateway
+    volumes:
+      - ./asterisk/conf/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./asterisk/conf/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./asterisk/conf/http.conf:/etc/asterisk/http.conf:ro
+
+  webphone:
+    build: ./webphone
+    ports:
+      - "127.0.0.1:8080:80"
